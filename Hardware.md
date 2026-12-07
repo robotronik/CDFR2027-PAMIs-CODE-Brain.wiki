@@ -1,0 +1,17 @@
+# Hardware
+
+The pin map lives in [`main/board.hpp`](https://github.com/robotronik/CDFR2027-PAMIs-CODE-Brain/blob/master/main/board.hpp), the single source of truth for pins. Values come from
+`PCB_BrainBoard.PcbDoc` (CDFR2027-PAMIs-ELEC).
+
+| Function | Signal | GPIO | Module pin |
+|----------|--------|------|------------|
+| ControlBoard SPI | SPI_CB_CLK | 12 | 20 |
+| | SPI_CB_MOSI | 13 | 21 |
+| | SPI_CB_MISO | 11 | 19 |
+| | SPI_CB_CS | 10 | 18 |
+| | SPI_CB_Handshake | 9 | 17 |
+
+- **ControlBoard link**: SPI2, mode 0, 1 MHz (a conservative speed for the first wiring tests). The Brain is the
+  master. The handshake pin is an input with a **pull-down**, so an unplugged ControlBoard reads as "not ready".
+  The ControlBoard side of the wiring is on its [Hardware page](https://github.com/robotronik/CDFR2027-PAMIs-CODE-Control/wiki/Hardware).
+- **LIDAR** and **start signal**: not wired yet (see [[Status and Roadmap|Status-and-Roadmap]]).
