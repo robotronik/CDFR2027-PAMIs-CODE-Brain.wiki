@@ -6,6 +6,7 @@
 - [[ControlLink]]
 - [[OTA]]
 - [[Logic]]
+- [[Lidar]]
 - [[Testing]]
 - [[Contributing]]
 - [[Status and Roadmap|Status-and-Roadmap]]

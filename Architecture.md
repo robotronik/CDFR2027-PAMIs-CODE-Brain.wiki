@@ -12,7 +12,7 @@ cycle, so core 1's idle task can feed the watchdog.
 | 0 | `mastLink` | 4 | 100 ms | sends the pose to the vision mast, reads what it sees (skeleton) |
 | 0 | `ota` | 1 | once at boot | updates both boards, see [[OTA]] |
 | 1 | `logic` | 10 | 20 ms | match phase, role, the only task that commands the ControlBoard, see [[Logic]] |
-| 1 | `lidar` | 8 | 100 ms | opponents seen by the LIDAR (skeleton) |
+| 1 | `lidar` | 8 | blocks on each point | the RPLIDAR C1's scan in table coordinates, see [[Lidar]] |
 | 1 | `pathfinding` | 2 | 100 ms | trajectory from the pose to the logic's goal (straight line for now) |
 
 ## Shared state
@@ -39,7 +39,8 @@ the latest value and the time it was written. Every field has **one writer**. Re
    hits its 500 ms silence stop.
 2. `nvs_flash_init` (Wi-Fi calibration, CRC of the last Control image pushed).
 3. Start Wi-Fi (skipped when `WIFI_SSID` is empty). It stays on: OTA uses it at boot, the mast during the match.
-4. Start the OTA, mastLink, LIDAR and pathfinding tasks.
+4. Start the OTA, mastLink, LIDAR and pathfinding tasks. The LIDAR is checked and its scan started first; no
+   answer: no LIDAR task.
 5. Look up the MAC in `CONFIGS`. Known: pick the role and start the logic task. Unknown: stop there, the PAMI stays
    still.
 
@@ -53,7 +54,7 @@ components/
 ├── wifi/             station, reconnects forever
 ├── ota/              boot-time update of both boards
 ├── logic/            Logic task, match.cpp, identity.cpp, Role, Attacker, Defender, drive
-├── lidar/            skeleton task
+├── lidar/            RPLIDAR C1 driver (lidar.cpp) + task
 ├── pathfinding/      task + path.cpp (pure)
 └── mastLink/         skeleton task
 tests/                host tests (GoogleTest)

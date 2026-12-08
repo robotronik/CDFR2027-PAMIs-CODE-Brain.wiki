@@ -12,7 +12,7 @@ reads the robot's position back in every reply. The ControlBoard firmware and it
  vision mast ──Wi-Fi──►  ESP32-S3 BrainBoard  ──SPI──► ControlBoard ──► motors, servos
  OTA server  ◄─Wi-Fi──►  (this firmware)      ◄──────  (pose, flags)
                                ▲
-                 LIDAR ────────┘  (TODO)
+                 LIDAR ────────┘  (UART)
 ```
 
 ## Pages
@@ -24,7 +24,8 @@ reads the robot's position back in every reply. The ControlBoard firmware and it
 | [[Hardware]] | Pin map |
 | [[ControlLink]] | The SPI master side of the link to the ControlBoard |
 | [[OTA]] | Updating both boards over Wi-Fi at boot |
-| [[Logic]] | Match phases, roles, identity, avoidance |
+| [[Logic]] | Match phases, roles, identity, avoidance, table frame |
+| [[Lidar]] | The RPLIDAR C1: start sequence, reading points, what it publishes |
 | [[Testing]] | Host test suites |
 | [[Contributing]] | Code conventions, commits, adding a role or a module |
 | [[Status and Roadmap\|Status-and-Roadmap]] | What works, what's a skeleton, open questions |

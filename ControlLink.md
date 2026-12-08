@@ -14,8 +14,9 @@ status codes, flags, OTA) is specified once, on the ControlBoard wiki:
 
 ## Commands
 
-Only the logic task calls `stop()`, `setTargetPos(x, y, theta)` and `setServo(id, angleDeg)`. They put the command in a
+Only the logic task calls `stop()`, `setTargetPos(x, y, theta)`, `setPose(x, y, theta)` and `setServo(id, angleDeg)`. They put the command in a
 queue (depth 8) and return `false` if it is full. The task sends one queued command per exchange.
+`setPose` overwrites the ControlBoard's pose; the logic sends the start pose with it (see [[Logic]]).
 
 ## The exchange loop
 

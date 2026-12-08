@@ -5,7 +5,8 @@ priority of that core.
 
 ## One cycle
 
-1. **Match phase** from the time since the start signal (`match.cpp`).
+1. **Match phase** from the time since the start signal (`match.cpp`). At the start signal the logic sends
+   `setPose(start pose)` once, and no move until it is queued (see [Table frame](#table-frame)).
 2. **Restarted ControlBoard**: if the flags say so, forget what was sent so it is sent again.
 3. **Role**: build a `RobotState` (pose, or empty if stale; last servo angles sent) and ask the role for a `Goal`
    (a pose, servo angles).
@@ -37,8 +38,18 @@ The 100 s hard stop is a hardware timer; 99 s is its software backup. The start 
 ## Identity
 
 The same `brain.bin` runs on the 4 PAMIs. At boot, `app_main` reads the Wi-Fi station MAC (the `id` of the OTA
-report) and looks it up in `CONFIGS` (`identity.cpp`): id 1 to 4, role, start pose. The MACs are placeholders for
+report) and looks it up in `CONFIGS` (`identity.cpp`): id 1 to 4, role, start pose (table frame). The MACs are placeholders for
 now. An unknown MAC starts no logic task, so nothing commands the ControlBoard and the PAMI stays still.
+
+## Table frame
+
+Before the start, the ControlBoard's pose is in the OTOS frame (origin where it powered on). At the start signal the
+PAMI is at its start pose, so the logic sends it with `setPose` (opcode `0x08`, see the
+[SPI protocol](https://github.com/robotronik/CDFR2027-PAMIs-CODE-Control/wiki/BrainBoard-SPI-Protocol)). From then on
+every pose and target is in the **table frame**, the same as the main robot and the vision mast: mm from the table
+center, x across the 2000 mm width, y along the 3000 mm length, rad counter-clockwise. The mast gives angles in
+degrees: convert them where they come in. Replies run one exchange behind, so `pami.pose` switches about 2 exchanges
+after the start.
 
 ## Servos
 

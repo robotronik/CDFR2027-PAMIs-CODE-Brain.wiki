@@ -10,7 +10,7 @@ cmake -S tests -B tests/build && cmake --build tests/build && ctest --test-dir t
 
 | Binary | Covers |
 |--------|--------|
-| `testProtocol` | frame encoding and decoding, CRC (`controlLink/src/protocol.cpp`) |
+| `testProtocol` | frame encoding (SetPose included) and decoding, CRC (`controlLink/src/protocol.cpp`) |
 | `testOtaPush` | the push state machine against a simulated ControlBoard: lost replies, reboots, rollback, timeouts (`otaPush.cpp`) |
 | `testShared` | `Shared<T>`: latest value, max age |
 | `testLogic` | match phases, `mustStop`, `findConfig`, `Role::run` rules (`match.cpp`, `identity.cpp`, `Role.cpp`) |
