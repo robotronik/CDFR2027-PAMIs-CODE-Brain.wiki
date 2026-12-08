@@ -53,7 +53,7 @@ components/
 ├── controlLink/      ControlLink (SPI master), protocol.cpp (frames, pure), otaPush.cpp (push state machine, pure)
 ├── wifi/             station, reconnects forever
 ├── ota/              boot-time update of both boards
-├── logic/            Logic task, match.cpp, identity.cpp, Role, Attacker, Defender, drive
+├── logic/            Logic task (with driveTo), match.cpp, identity.cpp, Role, Attacker, Defender
 ├── lidar/            RPLIDAR C1 driver (lidar.cpp) + task
 ├── pathfinding/      task + path.cpp (pure)
 └── mastLink/         skeleton task
