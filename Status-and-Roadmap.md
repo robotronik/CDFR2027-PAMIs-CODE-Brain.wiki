@@ -4,6 +4,7 @@
 
 - SPI frames, CRC, reply decoding; the OTA push state machine against a simulated ControlBoard.
 - Match phases, avoidance check, identity lookup, role rules.
+- LIDAR node decoding, table conversion, glob finding.
 
 ## Written, waiting for the bench
 

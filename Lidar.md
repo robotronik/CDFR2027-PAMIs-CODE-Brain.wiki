@@ -1,7 +1,7 @@
 # LIDAR
 
-`components/lidar`: an RPLIDAR C1 on a UART. `lidar.cpp` speaks Slamtec's serial protocol, `lidarTask.cpp` turns
-the scan into table positions for `pami.table.opponents.fromLidar`.
+`components/lidar`: an RPLIDAR C1 on a UART. `lidar.cpp` speaks Slamtec's serial protocol, `scan.cpp` (no IDF includes, host-tested) decodes
+nodes and finds objects, `lidarTask.cpp` turns the scan into table positions for `pami.table.opponents.fromLidar`.
 
 ## Link
 
@@ -33,17 +33,20 @@ first point of a rotation.
 
 ## What the task publishes
 
-At each `newScan`, the whole previous rotation (about 500 points) converted to table x/y with the pose read at
-that moment. Points with no distance are dropped. A stale pose (older than `MAX_AGE`) publishes nothing.
+Each point is converted to table x/y as it arrives, with the newest pose (`toTable`). Points with no distance are
+dropped. At each `newScan`, `findObjects` groups the previous rotation (about 500 points) into globs: consecutive
+points on the table (150 mm margin from the borders), split on a range jump over 50 mm, at least 3 points. Each
+glob's mean point is published.
 
-It is the raw point cloud (borders, game objects, robots, maybe the PAMI itself), not a list of opponents, so the
-logic's `mustStop` treats every close point ahead as an obstacle.
+A point read with a stale pose (older than `MAX_AGE`) drops its whole rotation: publishing the rest would claim
+fresh empty space where that point was. The first, partial rotation is never published.
+
+A glob can be a robot or a game object: the logic's `mustStop` treats every close one ahead as an obstacle.
 
 ## Open items
 
 - `MOUNT_ANGLE`, `MOUNT_X`, `MOUNT_Y` (lidar 0° direction and position on the robot) and `MIN_DISTANCE_MM` (points
   closer are the PAMI itself) are 0: measure them on the robot. Until `MIN_DISTANCE_MM` is set, the PAMI's own body
   can make `mustStop` block every move.
-- All points of a rotation use the pose at its end: while the robot turns, far points are off by
-  distance × angle turned in 100 ms. Converting each point as it arrives would remove most of that.
-- Telling borders, objects and opponents apart (bounds filter, blobs, tracking) is not done.
+- The pose is up to ~20 ms old (one 10 ms exchange, plus the ControlBoard's 10 ms OTOS period).
+- Telling game objects from opponents, and tracking them between rotations, is not done.

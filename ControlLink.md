@@ -20,8 +20,9 @@ queue (depth 8) and return `false` if it is full. The task sends one queued comm
 
 ## The exchange loop
 
-1. Wait for a queued command, at most 50 ms. Nothing came: send a `Nop`. The ControlBoard stops the motors after
-   500 ms without a valid frame, so the link never goes quiet.
+1. Wait for a queued command, at most 10 ms (the ControlBoard's OTOS period, so the pose is at most ~20 ms old).
+   Nothing came: send a `Nop`. The ControlBoard stops the motors after 500 ms without a valid frame, so the link
+   never goes quiet.
 2. Wait for the handshake pin (ControlBoard armed with a fresh reply). It logs `ControlBoard not ready` every 100 ms
    while the pin stays low.
 3. Clock 16 bytes each way.

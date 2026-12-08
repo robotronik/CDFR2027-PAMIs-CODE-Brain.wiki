@@ -8,7 +8,7 @@ cycle, so core 1's idle task can feed the watchdog.
 
 | Core | Task | Priority | Period | Role |
 |------|------|----------|--------|------|
-| 0 | `controlLink` | 5 | 50 ms or sooner | SPI exchanges with the ControlBoard, see [[ControlLink]] |
+| 0 | `controlLink` | 5 | 10 ms or sooner | SPI exchanges with the ControlBoard, see [[ControlLink]] |
 | 0 | `mastLink` | 4 | 100 ms | sends the pose to the vision mast, reads what it sees (skeleton) |
 | 0 | `ota` | 1 | once at boot | updates both boards, see [[OTA]] |
 | 1 | `logic` | 10 | 20 ms | match phase, role, the only task that commands the ControlBoard, see [[Logic]] |
