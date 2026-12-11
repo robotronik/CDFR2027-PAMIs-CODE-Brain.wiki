@@ -3,13 +3,14 @@
 ## Code style
 
 Follow [`docs/style.md`](https://github.com/robotronik/CDFR2027-PAMIs-CODE-Brain/blob/master/docs/style.md): C first, C++ where it helps; PascalCase types, camelCase functions and
-variables, UPPER_SNAKE constants; `ESP_LOG*` with a `TAG` per file; comments say *why*. Format the files you touch
+variables, UPPER_SNAKE constants; booleans that read as a question
+(`isSameMove`); one job per function; no bare numbers; a class that holds a task ends in `Task`; `ESP_LOG*` with a `TAG` per file; comments say *why*. Format the files you touch
 with `clang-format -i <file>`.
 
 ## Commits
 
 Straight to `master`, message style `(type:) summary`, e.g. `(feat:)`, `(fix:)`, `(refactor:)`, `(cleanup:)`.
-Never commit `sdkconfig` (Wi-Fi credentials) or `.claude/`.
+Never commit `sdkconfig` (Wi-Fi credentials), `.claude/`, or a `DEBUG_ENABLE_*` set to `false`.
 
 ## Adding a module
 

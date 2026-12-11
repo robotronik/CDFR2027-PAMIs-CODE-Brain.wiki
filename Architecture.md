@@ -17,19 +17,21 @@ cycle, so core 1's idle task can feed the watchdog.
 
 ## Shared state
 
-The tasks share one `Pami` struct (`components/pami/include/pami/Pami.hpp`). Each field is a `Shared<T>`: a mutex,
+The tasks share one `Pami` struct (`components/pami/include/pami/Pami.hpp`). Each field but one is a `Shared<T>`: a mutex,
 the latest value and the time it was written. Every field has **one writer**. Readers get a copy and pass
 `MAX_AGE` (500 ms) to `get`: older data counts as absent (ControlBoard unplugged, LIDAR silent, mast Wi-Fi down).
 
 | Field | Writer | Readers |
 |-------|--------|---------|
 | `pose` | controlLink, from each reply | logic, pathfinding, lidar, mastLink |
-| `controlFlags` | controlLink | logic |
 | `table.allies`, `table.gameObjects` | mastLink | (none yet) |
 | `table.opponents.fromLidar` | lidar | logic |
-| `table.opponents.fromMast` | mastLink | logic |
+| `table.opponents.fromMast` | mastLink | (none yet) |
 | `goal` | logic | pathfinding |
 | `trajectory` | pathfinding | logic |
+
+The exception is `controlRestarted`, a `std::atomic<bool>`: controlLink sets it when the ControlBoard has rebooted, the
+logic clears it. The ControlBoard's flag lasts only one reply, so without this the logic could miss it.
 
 `Shared<T>` and `Pami` use only standard C++, so the host tests build them.
 
@@ -41,8 +43,19 @@ the latest value and the time it was written. Every field has **one writer**. Re
 3. Start Wi-Fi (skipped when `WIFI_SSID` is empty). It stays on: OTA uses it at boot, the mast during the match.
 4. Start the OTA, mastLink, LIDAR and pathfinding tasks. The LIDAR is checked and its scan started first; no
    answer: no LIDAR task.
-5. Look up the MAC in `CONFIGS`. Known: pick the role and start the logic task. Unknown: stop there, the PAMI stays
+5. Look up the MAC in `PAMI_CONFIGS`. Known: pick the role and start the logic task. Unknown: stop there, the PAMI stays
    still.
+
+## Debug flags
+
+`DEBUG_ENABLE_*` at the top of `main.cpp` turn tasks off for bench tests: control link, mast link, LIDAR, pathfinding and
+logic. `app_main` logs a warning when one is `false`. **Never commit one set to `false`.**
+
+- Without the control link, turn the logic off too.
+- Without the LIDAR there is no obstacle avoidance.
+- To turn off Wi-Fi and OTA, empty `WIFI_SSID` in menuconfig.
+
+The ControlBoard has its own flags, in [`src/debug.rs`](https://github.com/robotronik/CDFR2027-PAMIs-CODE-Control/wiki/Architecture).
 
 ## Source layout
 
@@ -53,8 +66,8 @@ components/
 ├── controlLink/      ControlLink (SPI master), protocol.cpp (frames, pure), otaPush.cpp (push state machine, pure)
 ├── wifi/             station, reconnects forever
 ├── ota/              boot-time update of both boards
-├── logic/            Logic task (with driveTo), match.cpp, identity.cpp, Role, Attacker, Defender
-├── lidar/            RPLIDAR C1 driver (lidar.cpp) + task
+├── logic/            LogicTask, match.cpp, identity.cpp, Role, Attacker, Defender
+├── lidar/            RPLIDAR C1 driver (lidar.cpp), scan.cpp (pure) + task
 ├── pathfinding/      task + path.cpp (pure)
 └── mastLink/         skeleton task
 tests/                host tests (GoogleTest)

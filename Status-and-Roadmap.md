@@ -23,11 +23,11 @@
 ## Open items
 
 - **Start signal**: pull cord or mast? Until then `startSignal()` returns false and the match never starts.
-- **`CONFIGS`**: real MACs and start poses (and which team colour a start pose is for).
+- **`PAMI_CONFIGS`**: real MACs and start poses (and which team colour a start pose is for).
 - **Named servo actions** (servo id + angle) per PAMI, with the role FSMs.
 - **`STOP_DISTANCE_MM`** (300 mm) is a placeholder: tune it on the table.
-- **LIDAR**: mount offsets and minimum distance to measure; it publishes the raw point cloud, not opponents (see [[Lidar]]).
-- **Opponents from LIDAR and mast** are simply merged; pick one or fuse them.
+- **LIDAR**: mount offsets and minimum distance to measure; it publishes every object it sees, not only opponents (see [[Lidar]]).
+- **Opponents from the mast** are ignored, only the LIDAR's count; fuse them once the mast link works.
 - **Rejected commands** are logged, not retried; add retries if commands get lost on the bench.
 - **SPI clock** is 1 MHz for the first wiring tests.
 

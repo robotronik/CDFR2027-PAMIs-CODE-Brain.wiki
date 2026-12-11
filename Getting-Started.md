@@ -29,9 +29,9 @@ ControlBoard image before it is pushed over SPI (see [[OTA]]).
 
 ## First boot
 
-The Brain reads its MAC address and looks it up in `CONFIGS` (`components/logic/src/identity.cpp`). An unknown MAC
-logs `unknown MAC ...: add it to CONFIGS` and starts no logic task: the PAMI stays still. Copy the MAC from that log
-line into `CONFIGS`.
+The Brain reads its MAC address and looks it up in `PAMI_CONFIGS` (`components/logic/src/identity.cpp`). An unknown MAC
+logs `unknown MAC ...: add it to PAMI_CONFIGS` and starts no logic task: the PAMI stays still. Copy the MAC from that log
+line into `PAMI_CONFIGS`.
 
 Without a ControlBoard plugged in, the log repeats `ControlBoard not ready`. That's expected on a bare board.
 

@@ -14,11 +14,11 @@ UART2 at **460800 baud**, 8N1, no flow control (the C1 has no RTS/CTS). TX on GP
 `initLidar` runs before the task is created. Any failure is logged, `startLidar` returns `false` and no task starts.
 
 1. `STOP`, wait 10 ms, drop what came in: a scan left running by an ESP reset would bury the answers.
-2. `GET_HEALTH`: status error (2) → no lidar. A warning (1) is only logged.
-3. `GET_INFO`: logs model, firmware and hardware. Model major id other than 4 (C1) → no lidar.
+2. `GET_HEALTH` (`checkHealth`): status error (2) → no lidar. A warning (1) is only logged.
+3. `GET_INFO` (`checkModel`): logs model, firmware and hardware. Model major id other than 4 (C1) → no lidar.
 4. `SCAN`: the lidar starts its motor and streams 5-byte measurement nodes.
 
-Each answer starts with a 7-byte descriptor (`A5 5A`, 30-bit size + 2-bit mode, type). `request()` checks the
+Each answer starts with a 7-byte descriptor (`A5 5A`, 30-bit size + 2-bit mode, type). `sendCommand()` checks the
 start bytes, the type and that the size matches the struct it reads. Each read gives up after 2 s (the Slamtec
 SDK's default), so a missing lidar delays `app_main` by about 2 s.
 
@@ -36,7 +36,7 @@ first point of a rotation.
 Each point is converted to table x/y as it arrives, with the newest pose (`toTable`). Points with no distance are
 dropped. At each `newScan`, `findObjects` groups the previous rotation (about 500 points) into globs: consecutive
 points on the table (150 mm margin from the borders), split on a range jump over 50 mm, at least 3 points. Each
-glob's mean point is published.
+glob's mean point is published, and logged at debug level.
 
 A point read with a stale pose (older than `MAX_AGE`) drops its whole rotation: publishing the rest would claim
 fresh empty space where that point was. The first, partial rotation is never published.

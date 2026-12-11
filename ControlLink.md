@@ -26,7 +26,7 @@ queue (depth 8) and return `false` if it is full. The task sends one queued comm
 2. Wait for the handshake pin (ControlBoard armed with a fresh reply). It logs `ControlBoard not ready` every 100 ms
    while the pin stays low.
 3. Clock 16 bytes each way.
-4. Decode the reply and write its pose to `pami.pose` and its flags to `pami.controlFlags`.
+4. Decode the reply, write its pose to `pami.pose`, and set `pami.controlRestarted` if the ControlBoard rebooted.
 
 **Replies run one exchange behind**: a reply carries the status of the command sent the exchange before. The task
 checks that the reply's seq is the previous one and logs any status other than `Ack`. A rejected command is only
@@ -34,10 +34,9 @@ logged, not retried.
 
 ## Flags
 
-The logic reads `pami.controlFlags`. On `FLAG_RESTARTED` (the ControlBoard rebooted and lost its target and servo
-angles) it resends the current move and the servo angles the role
-asks for. `FLAG_ODOMETRY_NOT_READY` and `FLAG_BATTERY_LOW` are
-not acted on yet.
+The task logs the flags each time they change. `FLAG_RESTARTED` means the ControlBoard rebooted and lost its target and
+servo angles: it sets `pami.controlRestarted`, and the logic then resends the current move and servo angles.
+`FLAG_ODOMETRY_NOT_READY` and `FLAG_BATTERY_LOW` are only logged.
 
 ## Bus lock and OTA push
 

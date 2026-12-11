@@ -1,21 +1,26 @@
 # Logic
 
-`components/logic`: the only task that commands the ControlBoard. It runs every 20 ms on core 1, at the highest
+`LogicTask` (`components/logic`): the only task that commands the ControlBoard. It runs every 20 ms on core 1, at the highest
 priority of that core.
 
 ## One cycle
 
-1. **Match phase** from the time since the start signal (`match.cpp`). At the start signal the logic sends
-   `setPose(start pose)` once, and no move until it is queued (see [Table frame](#table-frame)).
-2. **Restarted ControlBoard**: if the flags say so, forget what was sent so it is sent again.
-3. **Role**: build a `RobotState` (pose, or empty if stale; last servo angles sent) and ask the role for a `Goal`
-   (a pose, servo angles).
-4. **Move**: `driveTo` publishes the goal for the pathfinding and returns the next trajectory point. No trajectory
-   for this goal yet: stop.
-5. **Avoidance**, which overrides the role: stop if the pose is stale or if an opponent (LIDAR or mast) is closer
-   than `STOP_DISTANCE_MM` and ahead of the move (`mustStop`).
-6. **Send** only a move or a servo angle that changed. A command the queue dropped is not recorded, so it goes again
-   next cycle.
+`LogicTask::cycle()` is a list of calls:
+
+1. **Start** (`updateStart`, `sendStartPose`): the match starts on the start signal, once the OTA is done. The logic then
+   sends `setPose(start pose)` once, and the cycle ends here until that command is queued (see
+   [Table frame](#table-frame)).
+2. **Match phase** (`updatePhase`) from the time since the start signal (`match.cpp`). Each change is logged.
+3. **Restarted ControlBoard** (`handleRestart`): if `pami.controlRestarted` is set, clear it and forget what was sent, so
+   it is sent again.
+4. **Role** (`readState`, `Role::run`): build a `RobotState` (pose, or empty if stale; last servo angles sent) and ask
+   the role for a `Goal` (a pose, servo angles).
+5. **Move** (`driveTo`): publish the goal for the pathfinding and take the next trajectory point. No trajectory for this
+   goal yet: stop.
+6. **Avoidance** (`applyEmergencyStop`), which overrides the role: stop if the pose is stale or if an opponent seen by the
+   LIDAR is closer than `STOP_DISTANCE_MM` and ahead of the move (`mustStop`). The mast's opponents aren't used yet.
+7. **Send** (`send`, `sendServos`) only a move or a servo angle that changed. A command the queue dropped is not recorded,
+   so it goes again next cycle.
 
 ## Match phases
 
@@ -38,7 +43,7 @@ The 100 s hard stop is a hardware timer; 99 s is its software backup. The start 
 ## Identity
 
 The same `brain.bin` runs on the 4 PAMIs. At boot, `app_main` reads the Wi-Fi station MAC (the `id` of the OTA
-report) and looks it up in `CONFIGS` (`identity.cpp`): id 1 to 4, role, start pose (table frame). The MACs are placeholders for
+report) and looks it up in `PAMI_CONFIGS` (`identity.cpp`): id 1 to 4, role, start pose (table frame). The MACs are placeholders for
 now. An unknown MAC starts no logic task, so nothing commands the ControlBoard and the PAMI stays still.
 
 ## Table frame
