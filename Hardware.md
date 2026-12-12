@@ -1,7 +1,7 @@
 # Hardware
 
 The pin map lives in [`main/board.hpp`](https://github.com/robotronik/CDFR2027-PAMIs-CODE-Brain/blob/master/main/board.hpp), the single source of truth for pins. Values come from
-`PCB_BrainBoard.PcbDoc` (CDFR2027-PAMIs-ELEC).
+`PCB_BrainBoard.PcbDoc` in [CDFR2027-PAMIs-ELEC](https://github.com/robotronik/CDFR2027-PAMIs-ELEC/tree/master/BrainBoard) (Altium).
 
 | Function | Signal | GPIO | Module pin |
 |----------|--------|------|------------|
@@ -15,7 +15,8 @@ The pin map lives in [`main/board.hpp`](https://github.com/robotronik/CDFR2027-P
 
 - **ControlBoard link**: SPI2, mode 0, 1 MHz (a conservative speed for the first wiring tests). The Brain is the
   master. The handshake pin is an input with a **pull-down**, so an unplugged ControlBoard reads as "not ready".
-  The ControlBoard side of the wiring is on its [Hardware page](https://github.com/robotronik/CDFR2027-PAMIs-CODE-Control/wiki/Hardware).
+  The full cable (both boards' GPIOs, connector pins, the battery line on pin 6) is on the ControlBoard's
+  [Hardware page](https://github.com/robotronik/CDFR2027-PAMIs-CODE-Control/wiki/Hardware#board-to-board-link-spi1).
 - **LIDAR**: RPLIDAR C1 on UART2, 460800 baud, see [[Lidar]]. `TX_LIDAR` is taken as the ESP's TX: if the lidar
   never answers, swap the two GPIOs in `LIDAR_PINS`.
 - **Start signal**: not wired yet (see [[Status and Roadmap|Status-and-Roadmap]]).
