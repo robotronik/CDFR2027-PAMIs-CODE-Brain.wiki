@@ -6,6 +6,8 @@ Communication runs on **core 0**, next to the IDF Wi-Fi stack (lwIP is pinned to
 Logic and computation run on **core 1**. Each task is created with `xTaskCreatePinnedToCore` and blocks every
 cycle, so core 1's idle task can feed the watchdog.
 
+![BrainBoard tasks per core and the data they share](https://raw.githubusercontent.com/wiki/robotronik/CDFR2027-PAMIs-CODE-Brain/images/brain-tasks.svg)
+
 | Core | Task | Priority | Period | Role |
 |------|------|----------|--------|------|
 | 0 | `controlLink` | 5 | 10 ms or sooner | SPI exchanges with the ControlBoard, see [[ControlLink]] |

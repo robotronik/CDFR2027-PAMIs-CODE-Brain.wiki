@@ -32,6 +32,8 @@ queue (depth 8) and return `false` if it is full. The task sends one queued comm
 checks that the reply's seq is the previous one and logs any status other than `Ack`. A rejected command is only
 logged, not retried.
 
+![SPI exchange: the reply runs one exchange behind](https://raw.githubusercontent.com/wiki/robotronik/CDFR2027-PAMIs-CODE-Control/images/spi-exchange.svg)
+
 ## Flags
 
 The task logs the flags each time they change. `FLAG_RESTARTED` means the ControlBoard rebooted and lost its target and

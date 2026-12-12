@@ -8,12 +8,7 @@ plans a path and avoids opponents. It commands the **ControlBoard** over SPI (go
 reads the robot's position back in every reply. The ControlBoard firmware and its own wiki live in
 [CDFR2027-PAMIs-CODE-Control](https://github.com/robotronik/CDFR2027-PAMIs-CODE-Control/wiki).
 
-```
- vision mast ──Wi-Fi──►  ESP32-S3 BrainBoard  ──SPI──► ControlBoard ──► motors, servos
- OTA server  ◄─Wi-Fi──►  (this firmware)      ◄──────  (pose, flags)
-                               ▲
-                 LIDAR ────────┘  (UART)
-```
+![PAMI system overview: BrainBoard and ControlBoard, their sensors, actuators and links](https://raw.githubusercontent.com/wiki/robotronik/CDFR2027-PAMIs-CODE-Control/images/system-overview.svg)
 
 ## Pages
 

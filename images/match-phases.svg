@@ -1,0 +1,53 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1160 225' width='1160' height='225' role='img' aria-label='Brain match phases and what each one allows'>
+<title>Brain match phases and what each one allows</title>
+<style>
+.zone{fill:#f6f8fa;stroke:#d0d7de;stroke-width:1}
+.chip{fill:#f6f8fa;stroke:#d0d7de;stroke-width:1}
+.box{fill:#ffffff;stroke:#d0d7de;stroke-width:1.5}
+.t{fill:#1f2328}.m{fill:#59636e}
+.ln{stroke:#59636e;stroke-width:1.6;fill:none}.ah{fill:#59636e}
+.brain{stroke:#0969da}.brainf{fill:#0969da}.braint{fill:#0969da}
+.ctrl{stroke:#bc4c00}.ctrlf{fill:#bc4c00}.ctrlt{fill:#bc4c00}
+.ok{stroke:#1a7f37}.okf{fill:#1a7f37}.okt{fill:#1a7f37}
+.bad{stroke:#cf222e}.badf{fill:#cf222e}.badt{fill:#cf222e}
+@media (prefers-color-scheme: dark){
+.zone{fill:#0d1117;stroke:#3d444d}
+.chip{fill:#212830;stroke:#3d444d}
+.box{fill:#151b23;stroke:#3d444d}
+.t{fill:#e6edf3}.m{fill:#9198a1}
+.ln{stroke:#9198a1}.ah{fill:#9198a1}
+.brain{stroke:#4493f8}.brainf{fill:#4493f8}.braint{fill:#4493f8}
+.ctrl{stroke:#f0883e}.ctrlf{fill:#f0883e}.ctrlt{fill:#f0883e}
+.ok{stroke:#3fb950}.okf{fill:#3fb950}.okt{fill:#3fb950}
+.bad{stroke:#f85149}.badf{fill:#f85149}.badt{fill:#f85149}
+}</style>
+<defs><marker id='ah' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='9' markerHeight='9' orient='auto'><path d='M0,1 L9,5 L0,9 z' class='ah'/></marker><marker id='ahs' viewBox='0 0 10 10' refX='1' refY='5' markerWidth='9' markerHeight='9' orient='auto'><path d='M10,1 L1,5 L10,9 z' class='ah'/></marker></defs>
+
+<rect x='20' y='30' width='190' height='96' rx='8' class='box brain' stroke-width='2'/>
+<text x='115.0' y='56' font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size='15' font-weight='700' text-anchor='middle' class='braint'>Waiting</text>
+<text x='115.0' y='74' font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size='12' font-weight='normal' text-anchor='middle' class='m'>from boot</text>
+<text x='115.0' y='98' font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size='13' font-weight='normal' text-anchor='middle' class='t'>no move</text>
+<text x='115.0' y='115' font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size='13' font-weight='normal' text-anchor='middle' class='t'>servos allowed</text>
+<rect x='330' y='30' width='190' height='96' rx='8' class='box brain' stroke-width='2'/>
+<text x='425.0' y='56' font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size='15' font-weight='700' text-anchor='middle' class='braint'>Stable</text>
+<text x='425.0' y='74' font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size='12' font-weight='normal' text-anchor='middle' class='m'>from the start signal</text>
+<text x='425.0' y='98' font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size='13' font-weight='normal' text-anchor='middle' class='t'>everything allowed</text>
+<rect x='640' y='30' width='190' height='96' rx='8' class='box brain' stroke-width='2'/>
+<text x='735.0' y='56' font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size='15' font-weight='700' text-anchor='middle' class='braint'>Attack</text>
+<text x='735.0' y='74' font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size='12' font-weight='normal' text-anchor='middle' class='m'>from 85 s</text>
+<text x='735.0' y='98' font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size='13' font-weight='normal' text-anchor='middle' class='t'>everything allowed</text>
+<rect x='950' y='30' width='190' height='96' rx='8' class='box bad' stroke-width='2'/>
+<text x='1045.0' y='56' font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size='15' font-weight='700' text-anchor='middle' class='badt'>Finished</text>
+<text x='1045.0' y='74' font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size='12' font-weight='normal' text-anchor='middle' class='m'>from 99 s</text>
+<text x='1045.0' y='98' font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size='13' font-weight='normal' text-anchor='middle' class='t'>stop, then</text>
+<text x='1045.0' y='115' font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size='13' font-weight='normal' text-anchor='middle' class='t'>no more commands</text>
+<path d='M210,78.0 L330,78.0' class='ln' marker-end='url(#ah)'/>
+<text x='270' y='68.0' font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size='12' font-weight='normal' text-anchor='middle' class='m'>and OTA done</text>
+<text x='270' y='53.0' font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size='12' font-weight='normal' text-anchor='middle' class='m'>start signal</text>
+<path d='M520,78.0 L640,78.0' class='ln' marker-end='url(#ah)'/>
+<text x='580' y='68.0' font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size='12' font-weight='normal' text-anchor='middle' class='m'>85 s</text>
+<path d='M830,78.0 L950,78.0' class='ln' marker-end='url(#ah)'/>
+<text x='890' y='68.0' font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size='12' font-weight='normal' text-anchor='middle' class='m'>99 s</text>
+<text x='580' y='168' font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size='12' font-weight='normal' text-anchor='middle' class='m'>Times count from the start signal. Role::run enforces these rules, so a role can&#x27;t break them.</text>
+<text x='580' y='188' font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size='12' font-weight='normal' text-anchor='middle' class='m'>The 100 s hard stop is a hardware timer; 99 s is its software backup. The start signal isn&#x27;t wired yet.</text>
+</svg>

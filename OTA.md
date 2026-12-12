@@ -41,3 +41,7 @@ times out. Set the URL in menuconfig, `OTA` → `OTA_SERVER_URL`, and the Wi-Fi 
 
 `otaFinished()` turns true when the task ends, whatever the outcome. The logic doesn't start the match before that,
 because a Control push holds the SPI bus.
+
+The SPI push of step 4, as the ControlBoard sees it:
+
+![OTA push sequence with trial boot and confirmation](https://raw.githubusercontent.com/wiki/robotronik/CDFR2027-PAMIs-CODE-Control/images/ota-push.svg)

@@ -24,6 +24,8 @@ priority of that core.
 
 ## Match phases
 
+![Match phases and what each one allows](https://raw.githubusercontent.com/wiki/robotronik/CDFR2027-PAMIs-CODE-Brain/images/match-phases.svg)
+
 | Phase | From | What is allowed |
 |-------|------|-----------------|
 | `Waiting` | boot | no move (servos allowed) |
